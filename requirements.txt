@@ -1,0 +1,4 @@
+flask>=3.0
+python-dotenv>=1.0      # loads settings from the .env file
+waitress>=3.0           # stable production server (works on Windows, Mac, Linux)
+anthropic>=0.40         # optional, only for the AI Assistant via Claude

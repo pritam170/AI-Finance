@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Finance</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--navy:#0a1a3a;--green:#0f9d58;--blue:#2f6bff;--bg:#f4f7fb;--tx:#0f1b33;--mut:#64708a}
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,sans-serif;color:var(--tx);background:#fff}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.nav{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;position:sticky;top:0;z-index:9}
+.logo{font-weight:700;font-size:22px}.nav nav{display:flex;gap:28px;font-size:14px}.nav nav a{opacity:.9}
+.btn{background:var(--green);color:#fff;border:0;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn.o{background:transparent;border:1px solid #fff;color:#fff}.btn.w{background:#fff;color:var(--blue)}.btn.g{background:#fff;color:var(--tx);border:1px solid #cbd5e1}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;padding:40px 5%;background:linear-gradient(#f4f8ff,#fff);align-items:center}
+.pill{background:#dff5e8;color:var(--green);padding:5px 14px;border-radius:20px;font-weight:600;font-size:14px}
+h1{font-size:46px;line-height:1.15;margin:22px 0 14px}h1 span{color:var(--green)}.hero p{color:#44506a;font-size:17px;line-height:1.6}
+.preview{display:flex;background:#fff;border-radius:12px;box-shadow:0 10px 40px #1b2f6b22;overflow:hidden;min-height:330px}
+.preview aside{background:var(--navy);width:130px;color:#fff;font-size:11px;padding:14px 8px}.preview aside div{padding:7px 8px;border-radius:5px}.preview aside .on{background:var(--blue)}
+.preview main{flex:1;padding:14px}.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.mini div{border:1px solid #e5eaf3;border-radius:8px;padding:8px;font-size:10px;color:var(--mut)}.mini b{display:block;font-size:15px;color:var(--tx)}
+.donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(#2f6bff 0 28%,#10b981 0 45%,#f59e0b 0 62%,#ef4444 0 80%,#facc15 0 92%,#8b5cf6 0);mask:radial-gradient(circle 38px,transparent 97%,#000 100%)}
+section{padding:36px 5%;text-align:center}section h2{margin:0 0 20px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.feat{border:1px solid #e8edf5;border-radius:10px;padding:20px 14px;box-shadow:0 4px 16px #0a1a3a0d}.feat i{font-style:normal;font-size:30px;display:block;margin-bottom:8px}.feat p{font-size:13px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left}.steps div{background:var(--bg);padding:16px;border-radius:10px;font-size:14px}.steps b{display:block;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:#e8f6ee;  margin:0 5%;border-radius:10px;padding:18px;gap:10px}.stats b{font-size:26px;color:var(--green);display:block}
+.cta{margin:30px 5%;padding:30px;border-radius:10px;background:linear-gradient(90deg,#2f6bff,#7c4dff);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left}
+footer{background:var(--navy);color:#cbd5e1;padding:30px 5%;font-size:13px}footer .cols {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}footer b{color:#fff;display:block;margin-bottom:8px}footer a{display:block;margin:5px 0}
+footer input{padding:9px;border:0;border-radius:4px;width:200px}
+/* app */
+#app{display:grid;grid-template-columns:200px 1fr;min-height:100vh;background:var(--bg)}
+#app>aside{background:var(--navy);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh}
+#app>aside a{display:block;padding:11px 14px;border-radius:6px;cursor:pointer;font-size:14px;margin-bottom:4px;opacity:.85}#app>aside a.on{background:var(--blue);opacity:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top h2{margin:0}
+#main{padding:24px}.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}.grid2{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-bottom:14px}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 10px #0a1a3a10;margin-bottom:14px}.grid4 .card,.grid2 .card{margin:0}
+.card small{color:var(--mut)}.card h3{margin:6px 0;font-size:24px}.up{color:var(--green);font-style:normal;font-size:12px}.dn{color:#e11d48;font-style:normal;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row input,.row select,dialog input{padding:9px;border:1px solid #cbd5e1;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:9px 6px;border-bottom:1px solid #eef1f6}
+.bar{background:#e8edf5;border-radius:6px;height:10px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.bar i.r{background:#e11d48}.bar i.y{background:#f59e0b}
+.flag{background:#fee2e2;color:#b91c1c;padding:2px 7px;border-radius:10px;font-size:11px}.x{background:none;border:0;color:#e11d48;cursor:pointer}
+#chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px}.m{padding:9px 13px;border-radius:12px;max-width:80%;white-space:pre-wrap;font-size:14px}.m.u{background:var(--blue);color:#fff;align-self:flex-end}.m.a{background:#eef2f9}
+dialog{border:0;border-radius:12px;padding:26px;width:340px}dialog::backdrop{background:#0008}dialog input{width:100%;margin:6px 0}
+canvas{max-height:230px}ul{padding-left:18px;line-height:1.8}
+@media(max-width:800px){.hero,.grid2{grid-template-columns:1fr}.nav nav{display:none}#app{grid-template-columns:1fr}#app>aside{height:auto;position:static;display:flex;overflow:auto}h1{font-size:34px}.preview{display:none}}
+</style></head><body>
+<div id="landing">
+<div class="nav"><span class="logo">📈 AI Finance</span><nav><a href="#top">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+<div><button class="btn o" onclick="openAuth('login')">Login</button> <button class="btn" onclick="openAuth('register')">Get Started</button></div></div>
+<div class="hero" id="top"><div><span class="pill">Smart. Secure. Intelligent.</span><h1>Manage Your Money Smarter with <span>AI</span></h1>
+<p>Track expenses, plan budgets, analyze investments, and get AI-powered insights to achieve your financial goals.</p>
+<div class="row"><button class="btn" onclick="openAuth('register')">Get Started Free →</button><button class="btn g" onclick="location='#features'">Explore Features ▶</button></div><p style="font-size:14px">⭐⭐⭐⭐⭐ Trusted by 10,000+ users</p></div>
+<div class="preview"><aside><div>📈</div><div class="on">Overview</div><div>Expenses</div><div>Budget</div><div>Investments</div><div>Goals</div><div>Reports</div><div>AI Assistant</div><div>Settings</div></aside>
+<main><b>Dashboard</b><div class="mini"><div>Total Balance<b>₹1,45,250</b></div><div>Total Income<b>₹80,000</b></div><div>Total Expenses<b>₹34,750</b></div><div>Savings<b>₹45,250</b></div></div>
+<div class="row" style="align-items:center;gap:30px"><div class="donut"></div><svg width="260" height="120" viewBox="0 0 260 120"><polyline fill="none" stroke="#2f6bff" stroke-width="3" points="0,100 40,80 80,95 120,50 160,85 200,60 260,15"/></svg></div></main></div></div>
+<section id="features"><h2>Powerful Features</h2><div class="feats">
+<div class="feat"><i>👛</i><b>Expense Tracking</b><p>Track all your expenses in real-time.</p></div><div class="feat"><i>🎯</i><b>Budget Planning</b><p>Smart budgets and overspending alerts.</p></div>
+<div class="feat"><i>🤖</i><b>AI Insights</b><p>Personalized financial recommendations.</p></div><div class="feat"><i>📊</i><b>Investment Analysis</b><p>Analyze your portfolio returns.</p></div>
+<div class="feat"><i>🛡️</i><b>Fraud Detection</b><p>Flags unusual transactions automatically.</p></div><div class="feat"><i>💬</i><b>AI Finance Assistant</b><p>Ask anything about your finances.</p></div></div></section>
+<section id="how"><h2>How It Works</h2><div class="steps"><div><b>1. Create Account</b>Sign up securely.</div><div><b>2. Add Your Data</b>Income, expenses, investments, goals.</div><div><b>3. AI Analyzes</b>Get insights instantly.</div><div><b>4. Achieve Goals</b>Follow recommendations.</div></div></section>
+<div class="stats" id="about"><div><b>10,000+</b>Happy Users</div><div><b>1M+</b>Transactions Analyzed</div><div><b>99.9%</b>Data Security</div><div><b>24/7</b>AI Assistant Support</div></div>
+<div class="cta" id="pricing"><div><h2 style="margin:0">Ready to Take Control of Your Finances?</h2><small>Free to start — no credit card needed.</small></div><button class="btn w" onclick="openAuth('register')">Get Started Free →</button></div>
+<footer id="contact"><div class="cols"><div><b style="font-size:18px">📈 AI Finance</b>Your AI-powered personal finance platform.</div>
+<div><b>Quick Links</b><a href="#top">Home</a><a href="#features">Features</a><a href="#how">How It Works</a></div>
+<div><b>Newsletter</b>Subscribe for tips and updates.<br><br><input id="nl" placeholder="Enter your email"> <button class="btn" onclick="news()">Subscribe</button></div></div><p style="text-align:center;margin-top:20px">© 2026 AI Finance. All rights reserved.</p></footer></div>
+
+<div id="app" hidden><aside><div class="logo" style="margin:0 8px 18px">📈 AI Finance</div>
+<a data-v="overview">🏠 Overview</a><a data-v="expenses">🧾 Expenses</a><a data-v="budget">👛 Budget</a><a data-v="investments">📈 Investments</a><a data-v="goals">🎯 Goals</a><a data-v="reports">📑 Reports</a><a data-v="assistant">🤖 AI Assistant</a><a data-v="settings">⚙️ Settings</a></aside>
+<div><div id="main"></div></div></div>
+
+<dialog id="auth"><form onsubmit="return authGo(this)"><h3 id="at" style="margin-top:0"></h3><input name="name" placeholder="Full name" id="an"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (6+ chars)" required>
+<button class="btn" style="width:100%;margin-top:8px">Continue</button><p style="font-size:13px;text-align:center"><a href="#" onclick="openAuth(mode=='login'?'register':'login');return false" style="color:var(--blue)" id="sw"></a></p></form></dialog>
+
+<script>
+const $=s=>document.querySelector(s),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),CATS=['Food','Transport','Shopping','Bills','Entertainment','Others','Salary'],COL=['#2f6bff','#10b981','#f59e0b','#ef4444','#14b8a6','#8b5cf6','#facc15'];
+let T=localStorage.token,NAME=localStorage.name,cur='overview',mode='login',AFTER=null,chat=[],NAV=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+  localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},
+  today=localDate(),charts=()=>typeof Chart!=='undefined';
+async function api(p,m='GET',b){let r,j;try{r=await fetch('/api/'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+T},body:b?JSON.stringify(b):undefined});j=await r.json()}catch(e){throw new Error(r?'Unexpected server response':'Cannot reach the server. Is app.py running?')}if(!r.ok){if(r.status===401&&T)logout(true);throw new Error(j.error||'Error')}return j}
+function openAuth(m){mode=m;$('#at').textContent=m=='login'?'Welcome back':'Create your account';$('#an').style.display=m=='login'?'none':'block';$('#an').required=m!='login';$('#sw').textContent=m=='login'?'New here? Create an account':'Have an account? Log in';$('#auth').showModal()}
+function authGo(f){api('auth/'+mode,'POST',Object.fromEntries(new FormData(f))).then(j=>{T=localStorage.token=j.token;NAME=localStorage.name=j.name;$('#auth').close();enter()}).catch(e=>alert(e.message));return false}
+function news(){api('newsletter','POST',{email:$('#nl').value}).then(()=>{alert('Subscribed!');$('#nl').value=''}).catch(e=>alert(e.message))}
+function logout(expired){if(T&&!expired)fetch('/api/auth/logout',{method:'POST',headers:{Authorization:'Bearer '+T}}).catch(()=>{});localStorage.clear();T=NAME=null;chat=[];NAV++;$('#app').hidden=true;$('#landing').hidden=false;scrollTo(0,0);if(expired)alert('Your session expired. Please log in again.')}
+function enter(){$('#landing').hidden=true;$('#app').hidden=false;show('overview')}
+document.querySelectorAll('#app>aside a').forEach(a=>a.onclick=()=>show(a.dataset.v));
+async function show(v){cur=v;const id=++NAV;document.querySelectorAll('#app>aside a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));AFTER=null;
+ let h;try{h=await V[v]()}catch(e){h=`<div class=card>${esc(e.message)}</div>`}
+ if(id!==NAV)return;const after=AFTER;
+ $('#main').innerHTML=`<div class=top><h2>${v[0].toUpperCase()+v.slice(1)}</h2><span>Hello, ${esc(NAME)} 👋</span></div>`+h;if(after)try{after()}catch(e){console.error(e)}}
+const sub=(p,f)=>{api(p,'POST',Object.fromEntries(new FormData(f))).then(()=>show(cur)).catch(e=>alert(e.message));return false},del=(p,id)=>api(p+'/'+id,'DELETE').then(()=>show(cur)).catch(e=>alert(e.message));
+const opts=a=>a.map(c=>`<option>${c}</option>`).join(''),bc=p=>p>=100?'r':p>=80?'y':'';
+const V={
+async overview(){const d=await api('dashboard'),c=d.change,k=(t,v,x)=>`<div class=card><small>${t}</small><h3>${inr(v)}</h3><em class="${(t=='Total Expenses'?-x:x)<0?'dn':'up'}">${x>0?'+':''}${x}% from last month</em></div>`,ce=Object.entries(d.cats);
+ AFTER=()=>{if(!charts())return;if(ce.length)new Chart($('#c1'),{type:'doughnut',data:{labels:ce.map(x=>x[0]),datasets:[{data:ce.map(x=>x[1]),backgroundColor:COL}]},options:{plugins:{legend:{position:'right'}}}});
+  new Chart($('#c2'),{type:'line',data:{labels:d.months.map(m=>m.label),datasets:[{label:'Expenses',data:d.months.map(m=>m.expense),borderColor:'#2f6bff',tension:.4}]},options:{plugins:{legend:{display:false}}}})};
+ return `${d.hasData?'':'<div class=card>No data yet. Add transactions, or go to Settings → Load sample data.</div>'}<div class=grid4>${k('Total Balance',d.balance,c.balance)}${k('Total Income',d.income,c.income)}${k('Total Expenses',d.expenses,c.expenses)}${k('Savings',d.savings,c.savings)}</div>
+ ${charts()?'':'<div class=card>Charts could not load (Chart.js needs an internet connection).</div>'}<div class=grid2><div class=card><b>Expense Overview</b><canvas id=c1></canvas></div><div class=card><b>Spending Trend</b><canvas id=c2></canvas></div></div><div class=card><b>🤖 AI Insights</b><ul>${d.insights.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`},
+async expenses(){const t=await api('transactions');return `<div class=card><b>Add transaction</b><form class=row onsubmit="return sub('transactions',this)"><select name=type><option>expense<option>income</select><select name=category>${opts(CATS)}</select><input name=amount type=number min=1 step=any placeholder=Amount required><input name=date type=date value=${today}><input name=note placeholder=Note><button class=btn>Add</button></form></div>
+ <div class=card><table><tr><th>Date<th>Category<th>Note<th>Amount<th></tr>${t.map(x=>`<tr><td>${esc(x.date)}<td>${esc(x.category)}<td>${esc(x.note)} ${x.flagged?'<span class=flag>⚠ unusual</span>':''}<td style="color:${x.type=='income'?'#0f9d58':'#e11d48'}">${x.type=='income'?'+':'-'}${inr(x.amount)}<td><button class=x onclick="del('transactions','${x.id}')">✕</button></tr>`).join('')||'<tr><td colspan=5>No transactions yet'}</table></div>`},
+async budget(){const b=await api('budgets');return `<div class=card><b>Create budget</b><form class=row onsubmit="return sub('budgets',this)"><select name=category>${opts(CATS.slice(0,6))}</select><input name=limit type=number min=1 placeholder="Monthly limit ₹" required><button class=btn>Save</button></form></div>
+ ${b.map(x=>`<div class=card><b>${esc(x.category)}</b> <button class=x style="float:right" onclick="del('budgets','${x.id}')">✕</button><div class=bar><i class="${bc(x.pct)}" style="width:${Math.min(x.pct,100)}%"></i></div><small>${inr(x.spent)} of ${inr(x.limit)} (${x.pct}%)${x.pct>=100?' — over budget!':''}</small></div>`).join('')||'<div class=card>No budgets yet.</div>'}`},
+async investments(){const i=await api('investments'),a=i.reduce((s,x)=>s+x.invested,0),c=i.reduce((s,x)=>s+x.current,0);return `<div class=card><b>Add investment</b><form class=row onsubmit="return sub('investments',this)"><input name=name placeholder=Name required><select name=type><option>Stock<option>Mutual Fund<option>ETF<option>Crypto<option>Other</select><input name=invested type=number min=1 placeholder=Invested required><input name=current type=number min=0 placeholder="Current value" required><button class=btn>Add</button></form></div>
+ <div class=grid4><div class=card><small>Invested</small><h3>${inr(a)}</h3></div><div class=card><small>Current value</small><h3>${inr(c)}</h3></div><div class=card><small>Return</small><h3 style="color:${c>=a?'#0f9d58':'#e11d48'}">${a?((c-a)/a*100).toFixed(1):0}%</h3></div></div>
+ <div class=card><table><tr><th>Name<th>Type<th>Invested<th>Current<th>Gain<th></tr>${i.map(x=>`<tr><td>${esc(x.name)}<td>${esc(x.type)}<td>${inr(x.invested)}<td>${inr(x.current)}<td class="${x.current>=x.invested?'up':'dn'}">${inr(x.current-x.invested)}<td><button class=x onclick="del('investments','${x.id}')">✕</button></tr>`).join('')||'<tr><td colspan=6>No investments yet.</tr>'}</table></div>`},
+async goals(){const g=await api('goals');return `<div class=card><b>New goal</b><form class=row onsubmit="return sub('goals',this)"><input name=name placeholder="Goal name" required><input name=target type=number min=1 placeholder="Target ₹" required><input name=saved type=number min=0 placeholder="Saved so far"><button class=btn>Add</button></form></div>
+ ${g.map(x=>{const p=Math.min(100,Math.round(x.saved/x.target*100));return `<div class=card><b>${esc(x.name)}</b> <button class=x style="float:right" onclick="del('goals','${x.id}')">✕</button><div class=bar><i style="width:${p}%"></i></div><small>${inr(x.saved)} of ${inr(x.target)} (${p}%)</small> <button class="btn" style="padding:4px 10px;margin-left:10px" onclick="fund('${x.id}')">+ Add funds</button></div>`}).join('')||'<div class=card>No goals yet.</div>'}`},
+async reports(){const d=await api('dashboard');AFTER=()=>charts()&&new Chart($('#c3'),{type:'bar',data:{labels:d.months.map(m=>m.label),datasets:[{label:'Income',data:d.months.map(m=>m.income),backgroundColor:'#10b981'},{label:'Expenses',data:d.months.map(m=>m.expense),backgroundColor:'#2f6bff'}]}});
+ return `<div class=card><canvas id=c3></canvas></div><div class=card><table><tr><th>Month<th>Income<th>Expenses<th>Savings</tr>${d.months.map(m=>`<tr><td>${esc(m.month)}<td>${inr(m.income)}<td>${inr(m.expense)}<td>${inr(m.income-m.expense)}</tr>`).join('')}</table></div>`},
+async assistant(){AFTER=()=>{draw();$('#ci').focus()};return `<div class=card><div id=chat></div><form class=row onsubmit="return ask(this)"><input id=ci style="flex:1" placeholder="Ask e.g. Where am I overspending? How much did I save?" required><button class=btn>Send</button></form></div>`},
+async settings(){return `<div class=card><b>Account</b><p>${esc(NAME)}</p><button class=btn onclick="seed()">Load sample data</button> <button class="btn g" onclick="logout()">Log out</button></div>`}};
+const fund=id=>{const a=prompt('Amount to add (₹)');if(a)api('goals/'+id+'/add','PATCH',{amount:a}).then(()=>show(cur)).catch(e=>alert(e.message))};
+const seed=()=>api('seed','POST').then(()=>show('overview')).catch(e=>alert(e.message));
+const draw=()=>{$('#chat').innerHTML=chat.length?chat.map(m=>`<div class="m ${m.role=='user'?'u':'a'}">${esc(m.content)}</div>`).join(''):'<div class="m a">Hi! Ask me anything about your spending, budgets, goals or investments.</div>';$('#chat').scrollTop=1e9};
+function ask(f){const m=$('#ci').value,h=chat.slice(-6);chat.push({role:'user',content:m});draw();$('#ci').value='';
+ api('assistant','POST',{message:m,history:h}).then(j=>chat.push({role:'assistant',content:j.reply})).catch(e=>chat.push({role:'assistant',content:e.message})).finally(draw);return false}
+if(T)enter();
+</script></body></html>
